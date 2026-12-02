@@ -2,7 +2,7 @@
 -- ol_orders table
 Select * from ol_orders
 
--- Checking for duplicate in ol_orders table, order_id column
+-- Checking for duplicate in ol_orders table for order_id column -- No duplicate
 Select order_id, count(*) as order_count
 from ol_orders
 Group By order_id
@@ -17,7 +17,7 @@ Select distinct order_status from ol_orders
 --Checking for Null values in order_purchase_timestamp column 
 Select * from ol_orders where order_purchase_timestamp is null -- no nul values
 
---Query for which months and years data is available based on order_purchase_timestamp column
+--Checking for which months and years data is available based on order_purchase_timestamp column
 select order_purchase_timestamp, year(order_purchase_timestamp) as Order_year,
 		month(order_purchase_timestamp) as order_month,day(order_purchase_timestamp) as order_date 
 from ol_orders 
@@ -55,5 +55,3 @@ where order_delivered_carrier_date is null
 --Checking for null values  in order_delivered_customer_date : 2965 records
 Select count(*) from ol_orders 
 where order_delivered_customer_date is null 
-
-

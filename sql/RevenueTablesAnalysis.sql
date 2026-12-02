@@ -18,14 +18,14 @@ Select sum(price) as Total_Value, count(distinct order_id) as Order_Count from o
 where order_id in (
 Select order_id from ol_orders where order_status in ('unavailable','canceled'))
 
--- finding total GMV value for the business but unavailable and canceled orders are excluded and only for 2017 & 2018
+--Finding total Revenue value for the business but unavailable and canceled orders are excluded and only for 2017 & 2018
 Select sum(oi.price), count(distinct oi.order_id) 
 from ol_order_items oi
 left join ol_orders o on oi.order_id = o.order_id
 where o.order_status not in ('unavailable','canceled') AND
 o.order_purchase_timestamp > '20170101' AND o.order_purchase_timestamp < '20190101'
 
---GMV for 2016
+--Revenue for 2016
 Select sum(oi.price) from ol_order_items oi
 left join ol_orders o on oi.order_id = o.order_id
 where o.order_status not in ('unavailable','canceled') AND
